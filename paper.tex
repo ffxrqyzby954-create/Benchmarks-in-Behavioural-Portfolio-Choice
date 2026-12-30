@@ -1,0 +1,237 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+\title[Benchmark tails in behavioural portfolio choice]{Benchmark tails in discrete-time behavioural portfolio choice}
+\author{Zhouding Liu}
+\date{Preliminary Research Draft, December 31, 2026}
+\subjclass[2020]{91G10, 91B16, 60E15}
+\keywords{Cumulative prospect theory, distorted probabilities, well-posedness,
+benchmark, subhedging, quantitative no-arbitrage}
+\begin{document}
+\begin{abstract}
+We consider a finite discrete-time market under quantitative no-arbitrage.
+Suppose that gains grow more slowly than losses both in utility powers and
+in the ratios of utility to probability distortion powers. If the benchmark
+has a self-financing lower bound, these two strict inequalities suffice for
+a finite upper bound on the objective. If only an $r$th moment of the
+benchmark is imposed, the exact additional condition for such a guarantee
+is that the gain ratio be strictly less than $r$. At equality, bounded
+strategies with zero downside and individually finite values already give
+an infinite supremum in a two-period market.
+\end{abstract}
+\maketitle
+
+\section{Two assumptions on the benchmark}
+For a loss-averse investor a negative reference point can turn an unprofitable
+trade into a gain. The size of this effect depends on the probability
+distortion as well as on the distribution of the reference point.
+We study the strict part of the well-posedness question raised before
+Theorem~3.2 of R\'asonyi and Rodr\'iguez-Villarreal \cite{RR}, distinguishing
+the two benchmark assumptions in that paper.
+The necessary conditions and examples motivating this question appear in
+Carassus and R\'asonyi \cite{CR}.
+
+Let $S$ be an adapted $\R^d$-valued price process on a filtered probability
+space at dates $0,\ldots,T$. The increments $\Delta S_{t+1}=S_{t+1}-S_t$ have
+all finite moments. For each $t<T$ there are strictly positive
+$\mathcal F_t$-measurable $\kappa_t,b_t$ with reciprocals having all finite
+moments such that, for every finite $\mathcal F_t$-measurable vector $\xi$,
+\begin{equation}\label{eq:na}
+ \Pp(\xi\cdot\Delta S_{t+1}\le-\kappa_t|\xi|\mid\mathcal F_t)\ge b_t .
+\end{equation}
+We write $X_0=z\in\R$, $X_{t+1}=X_t+\theta_t\cdot\Delta S_{t+1}$,
+where $\theta_t$ is a finite $\mathcal F_t$-measurable position.
+Given a finite terminal benchmark $B$, put $G=(X_T-B)^+$ and
+$L=(X_T-B)^-$. For $U\ge0$ let
+\[
+ V_\pm(U)=\int_0^\infty w_\pm\big(\Pp(u_\pm(U)>y)\big)\dd y .
+\]
+The measurable nonnegative functions $u_\pm$ on $\R_+$ and
+$w_\pm:[0,1]\to[0,1]$ vanish at zero and $w_\pm(1)=1$. Assume
+\begin{equation}\label{eq:powers}
+\begin{aligned}
+ u_+(x)&\le k_+(1+x^\alpha),& w_+(p)&\le g_+p^\gamma,\\
+ u_-(x)&\ge k_-(x^\beta-1),& w_-(p)&\ge g_-p^\delta
+\end{aligned}
+\end{equation}
+with positive constants. The objective is $V_+(G)-V_-(L)$ and admissibility
+means $V_-(L)<\infty$. Throughout we assume
+\begin{equation}\label{eq:str}
+ \alpha<\beta,\qquad a:=\alpha/\gamma<\beta/\delta=:b.
+\end{equation}
+
+\begin{theorem}\label{th:main}
+The objective is bounded above on all admissible strategies if either
+\begin{enumerate}[label=(\roman*)]
+\item $\E[(B^-)^r]<\infty$ for some $r>a$, or
+\item $B\ge X_T^c(\phi)$ almost surely for some capital $c$ and strategy $\phi$.
+\end{enumerate}
+For every choice of exponents satisfying \eqref{eq:str} there is a
+two-period one-stock example with $B\in L^a$ whose objective is unbounded
+above even on bounded strategies of finite value with $L=0$.
+\end{theorem}
+
+Thus, for any fixed $r>0$, a guarantee for all benchmarks in $L^r$
+holds precisely when $a<r$. If each benchmark is only assumed to have
+some moment strictly above one, the criterion becomes $a\le1$.
+These are guarantees for the class of models, with an upper bound that may
+depend on the model. Theorems 3.2 and 3.7 of \cite{RR} treat respectively
+$a<1<b$ under their moment assumption and $\delta\le1$, $a<\beta$
+under a self-financing lower bound. We make no assertion about attainment.
+
+\section{A loss estimate at small exponents}
+Write $\|U\|_r=(\E|U|^r)^{1/r}$ for all $r>0$.
+We use $\|U+V\|_r\le C_r(\|U\|_r+\|V\|_r)$ also for $r<1$.
+Constants below are independent of the position process.
+
+\begin{lemma}\label{lem:transfer}
+For $0<s<p$ there is $C<\infty$ such that
+$\|X_T^+\|_s\le C(1+\|X_T^-\|_p)$.
+\end{lemma}
+\begin{proof}
+Write $A_t$ for the event in \eqref{eq:na} with $\xi=\theta_t$.
+On $A_t$ one has
+\[
+ X_t^-\le X_{t+1}^-,\qquad
+ \kappa_t|\theta_t|\le X_t^++X_{t+1}^- .
+\]
+For $0<r<q$, positive $D$ and $U\ge0$, H\"older gives
+\[
+ \|U\|_r\le
+ \big(\E[D U^q]\big)^{1/q}
+ \big(\E D^{-r/(q-r)}\big)^{(q-r)/(rq)} .
+\]
+Conditioning on $\mathcal F_t$ gives
+$\E[b_t(X_t^-)^q]\le\E[(X_{t+1}^-)^q]$.
+Apply the last estimate with $D=b_t$. For any $s<s'<p$ we can
+decrease the exponent from $p$ to $s'$ in $T$ equal steps going
+backwards, obtaining $\|X_t^-\|_{s'}\le C\|X_T^-\|_p$ for all $t$.
+
+Next, $\E[b_t\kappa_t^q|\theta_t|^q]\le\E[(X_t^++X_{t+1}^-)^q]$.
+Using $D=b_t\kappa_t^q$ and then the moment assumption on $\Delta S_{t+1}$
+gives, for $0<r'<r<q\le s'$,
+\[
+ \|\theta_t\cdot\Delta S_{t+1}\|_{r'}\le C\|\theta_t\|_r
+ \le C'(\|X_t^+\|_q+\|X_{t+1}^-\|_q).
+\]
+Start with $z^+$ and go forwards, decreasing the exponent in $2T$
+equal steps from $s'$ to $s$. At each date use two steps and
+$X_{t+1}^+\le X_t^++|\theta_t\cdot\Delta S_{t+1}|$.
+This proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{th:main}]
+Let $d=V_-(L)$. The lower bounds in \eqref{eq:powers} give
+\[
+ J=\int_0^\infty \Pp(L^\beta>v)^\delta\dd v
+ \le 1+d/(k_-g_-).
+\]
+Indeed, use $y=k_-(v-1)$ for $v\ge1$. By monotonicity of the tail,
+$\Pp(L>u)\le\min(1,J^{1/\delta}u^{-b})$. Integrating on either side
+of $J^{1/\beta}$ yields $\|L\|_p\le C_p(1+d)^{1/\beta}$ whenever $0<p<b$.
+
+In case (i) choose $a<s<p<\min(b,r)$. Since $X_T^-\le L+B^-$
+and $G\le X_T^++B^-$, Lemma~\ref{lem:transfer} gives
+$\|G\|_s\le C(1+d)^{1/\beta}$. In case (ii) choose $a<s<p<b$
+and apply the lemma to $Y=X-X^c(\phi)$, for which
+$Y_T^-\le L$ and $G\le Y_T^+$, to obtain the same bound.
+Finally,
+\[
+ V_+(G)\le k_++k_+g_+\int_0^\infty\Pp(G^\alpha>v)^\gamma\dd v
+ \le C(1+\|G\|_s^\alpha).
+\]
+The last inequality follows by applying Markov's inequality above
+$\|G\|_s^\alpha$, since $s\gamma/\alpha>1$.
+The objective is at most $C'(1+d^{\alpha/\beta})-d$, bounded above by
+\eqref{eq:str}.
+\end{proof}
+
+\newpage
+\section{Failure at the critical moment}
+\begin{proof}[Construction for Theorem~\ref{th:main}]
+Use exact powers in \eqref{eq:powers}, with $u_-(x)=x^\beta$ and
+$u_+(x)=x^\alpha$. Let $N$ have probabilities $p_n=c_0 e^{-n^2}$,
+$n\ge1$, where $c_0$ normalizes the sum. Let $\xi,\eta$ be independent
+fair signs independent of $N$. Take trivial initial information,
+reveal $(N,\xi)$ at date one and $\eta$ at date two. Set $S_0=3$,
+$\Delta S_1=\xi$ and
+\[
+ \Delta S_2=\begin{cases}1&\eta=1,\\-e^{-N}&\eta=-1.\end{cases}
+\]
+Equation \eqref{eq:na} holds with $b_t=1/2$, $\kappa_0=1$ and
+$\kappa_1=e^{-N}$. The increments are bounded and $\E e^{qN}<\infty$
+for every finite $q>0$.
+
+Put $h_n=p_n^{-1/a}e^{n/2}$, $d_n=e^{-n}h_n$, and $B=-d_N$.
+Then $\E|B|^a=\sum_{n\ge1}e^{-an/2}<\infty$. Even without trading,
+the gain valuation is finite. Indeed $d_n$ is eventually increasing,
+and $\sum_{k\ge n}p_k\le C p_n$. Splitting the integral at $d_n^\alpha$
+for all sufficiently large $n$ bounds its tail by
+\[
+ C^\gamma\sum_n d_n^\alpha p_n^\gamma
+ = C^\gamma\sum_n e^{-\alpha n/2}<\infty.
+\]
+For each $n$ take $z=0$, $\theta_0=0$ and
+$\theta_1=h_n\ind_{\{N=n\}}$. The benchmark absorbs the entire loss on
+$\{N=n,\eta=-1\}$. The gain on $\{N=n,\eta=1\}$ exceeds $h_n$.
+Each position is bounded, the loss valuation vanishes, and the gain
+valuation is finite since its distribution differs from that of $d_N$
+only by a change on one atom of the law of $N$. Yet
+\[
+ V_+(G)\ge h_n^\alpha(p_n/2)^\gamma=2^{-\gamma}e^{\alpha n/2}
+ \longrightarrow\infty .
+\]
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{CR} L.~Carassus and M.~R\'asonyi,
+\emph{On optimal investment for a behavioural investor in multiperiod
+incomplete market models}, \href{https://arxiv.org/abs/1107.1617v3}{arXiv:1107.1617v3}.
+\bibitem{RR} M.~R\'asonyi and J.~G.~Rodr\'iguez-Villarreal,
+\emph{Optimal investment under behavioural criteria: a dual approach},
+\href{https://arxiv.org/abs/1405.3812v2}{arXiv:1405.3812v2}.
+\end{thebibliography}
+\end{document}
